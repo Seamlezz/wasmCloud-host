@@ -37,10 +37,10 @@ tracing-subscriber = {
 }
 wash-runtime = {
   git = "https://github.com/gabber235/wasmCloud",
-  rev = "4e7fb4f5f5acb935063e6144ae31fd7a807815c0",
+  rev = "51cf6208021078ef38efc15d1d0d21318d754b18",
   default-features = false,
 }
-wash = { git = "https://github.com/gabber235/wasmCloud", rev = "4e7fb4f5f5acb935063e6144ae31fd7a807815c0", default-features = false, features = ["wasm_component_model_implements"] }
+wash = { git = "https://github.com/gabber235/wasmCloud", rev = "51cf6208021078ef38efc15d1d0d21318d754b18", default-features = false, features = ["wasm_component_model_implements"] }
 wasmcloud-plugin-surrealdb = { path = "crates/plugins/surrealdb" }
 wasmtime = {
   version = "48.0.12",

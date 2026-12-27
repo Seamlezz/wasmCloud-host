@@ -3,9 +3,9 @@ resolver = "3"
 members = ["crates/plugins/surrealdb/", "crates/runtime/"]
 
 [workspace.package]
-version = "3.0.0"
+version = "4.0.0"
 edition = "2024"
-rust-version = "1.100.0"
+rust-version = "1.101.0"
 repository = "https://github.com/Seamlezz/wasmCloud-host"
 license = "Unlicense"
 
@@ -21,7 +21,7 @@ surrealdb = {
   default-features = false,
   features = ["kv-mem", "protocol-http", "protocol-ws", "rustls"]
 }
-surrealdb-host-adapter = { git = "https://github.com/Seamlezz/surrealdb-wasi-component", rev = "6357b6d0bcc065f152f202f34f2f58525d1a961a" }
+surrealdb-host-adapter = { git = "https://github.com/Seamlezz/surrealdb-wasi-component", rev = "f888fdf5261fd18fce75ac7bdfebdb59766cd126" }
 surrealdb-types = "4"
 tokio = { version = "1", default-features = false, features = ["full"] }
 tracing = {
@@ -37,13 +37,13 @@ tracing-subscriber = {
 }
 wash-runtime = {
   git = "https://github.com/gabber235/wasmCloud",
-  rev = "67e9e198742e6061dcc6fc8b378d02daa9b3a2a7",
+  rev = "51cf6208021078ef38efc15d1d0d21318d754b18",
   default-features = false,
 }
-wash = { git = "https://github.com/gabber235/wasmCloud", rev = "67e9e198742e6061dcc6fc8b378d02daa9b3a2a7", default-features = false, features = ["wasm_component_model_implements"] }
+wash = { git = "https://github.com/gabber235/wasmCloud", rev = "51cf6208021078ef38efc15d1d0d21318d754b18", default-features = false, features = ["wasm_component_model_implements"] }
 wasmcloud-plugin-surrealdb = { path = "crates/plugins/surrealdb" }
 wasmtime = {
-  version = "48.0.9",
+  version = "48.0.12",
   default-features = false,
   features = [
     "component-model",

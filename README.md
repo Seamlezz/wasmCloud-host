@@ -13,7 +13,7 @@ Guest components: [`surrealdb-component-sdk`](https://github.com/Seamlezz/surrea
 
 ## Prerequisites
 
-- Rust **1.100+** (see `rust-version` in root `Cargo.toml`)
+- Rust **1.101+** (see `rust-version` in root `Cargo.toml`)
 - [NATS](https://nats.io/) reachable from the host
 - wasmCloud operator or compatible scheduler on the same NATS cluster
 
@@ -27,7 +27,7 @@ cargo build --release -p wasmcloud-host-runtime
   --host-group=default
 ```
 
-The binary delegates host lifecycle, resource limits, probes, startup retries, and graceful shutdown to wasmCloud 2.12.2. The SurrealDB plugin is registered before host configuration is validated. Full flags: `wasmcloud-host host --help`.
+The binary delegates host lifecycle, resource limits, probes, startup retries, and graceful shutdown to wasmCloud 2.14.0. The SurrealDB plugin is registered before host configuration is validated. Full flags: `wasmcloud-host host --help`.
 
 ## SurrealDB on workloads
 
@@ -60,7 +60,7 @@ wasmcloud_plugin_surrealdb::runtime_builder()
 
 Host flags require the `host` subcommand: `wasmcloud-host host [flags]`. Global flags include `--log-level`, `--verbose`, `--otel-debug`, `--meters`, and `--user-config`.
 
-Use `--user-config /path/to/wash.toml` for host controlled plugin bindings. The operator chart supplies this file. Native messaging serves `wasmcloud:nats@0.1.3`, including Core NATS and JetStream, and accepts components importing `0.1.0`. Workload interfaces declare `core-subscriptions`; host bindings own credentials and subject grants.
+Use `--user-config /path/to/wash.toml` for host controlled plugin bindings. The operator chart supplies this file. Native messaging serves `wasmcloud:nats@0.1.4`, including Core NATS and JetStream, and accepts components importing `0.1.0`. Workload interfaces declare `core-subscriptions`; host bindings own credentials and subject grants.
 
 Scheduler and data connections accept `--scheduler-nats-creds` and `--data-nats-creds`, or `WASH_SCHEDULER_NATS_CREDS` and `WASH_DATA_NATS_CREDS`. The native NATS plugin independently receives its credential path through its host binding `creds` setting. TLS flags follow upstream `wash host --help`.
 
@@ -115,8 +115,6 @@ export OTEL_RESOURCE_ATTRIBUTES="wasmcloud.host.group=prod,wasmcloud.host.name=h
 ```
 
 SurrealDB host calls emit spans with `db.system.name=surrealdb` and `db.operation.name` (`query`, `subscribe`, `subscribe.stream`, `cancel`). Each call accepts an optional explicit W3C trace context; when supplied, the host uses it as the span parent. Callers may omit it when they do not need explicit propagation. Raw query text and parameter values are not recorded; spans include only query length and parameter count.
-
-See [docs/observability.md](docs/observability.md) for the full design.
 
 ## Container image
 

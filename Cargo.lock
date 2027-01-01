@@ -2778,7 +2778,6 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "tower-service",
- "webpki-roots 1.0.12",
 ]
 
 [[package]]
@@ -4012,7 +4011,7 @@ dependencies = [
  "percent-encoding",
  "quick-xml",
  "rand 0.10.5",
- "reqwest 0.13.5",
+ "reqwest",
  "rustls-pki-types",
  "serde",
  "serde_json",
@@ -4044,7 +4043,7 @@ dependencies = [
  "oci-spec",
  "olpc-cjson",
  "regex",
- "reqwest 0.13.5",
+ "reqwest",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -5232,44 +5231,6 @@ dependencies = [
 
 [[package]]
 name = "reqwest"
-version = "0.12.28"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
-dependencies = [
- "base64 0.22.1",
- "bytes",
- "futures-core",
- "http",
- "http-body",
- "http-body-util",
- "hyper",
- "hyper-rustls",
- "hyper-util",
- "js-sys",
- "log",
- "percent-encoding",
- "pin-project-lite",
- "quinn",
- "rustls",
- "rustls-pki-types",
- "serde",
- "serde_json",
- "serde_urlencoded",
- "sync_wrapper",
- "tokio",
- "tokio-rustls",
- "tower",
- "tower-http",
- "tower-service",
- "url",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
- "webpki-roots 1.0.12",
-]
-
-[[package]]
-name = "reqwest"
 version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
@@ -6278,7 +6239,7 @@ dependencies = [
  "js-sys",
  "parking_lot 0.12.5",
  "path-clean",
- "reqwest 0.13.5",
+ "reqwest",
  "ring",
  "rustls",
  "rustls-pki-types",
@@ -6904,7 +6865,7 @@ dependencies = [
  "rand 0.9.5",
  "regex",
  "regex-lite",
- "reqwest 0.13.5",
+ "reqwest",
  "rust_decimal",
  "semver",
  "serde",
@@ -7296,13 +7257,12 @@ dependencies = [
 
 [[package]]
 name = "tokio-postgres-rustls"
-version = "0.13.0"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27d684bad428a0f2481f42241f821db42c54e2dc81d8c00db8536c506b0a0144"
+checksum = "4c2ad44aa0ae96db89c4742212ed41645b2f597311ff6e1945542a4d9fadc2fb"
 dependencies = [
- "const-oid 0.9.6",
- "ring",
  "rustls",
+ "sha2 0.11.3",
  "tokio",
  "tokio-postgres",
  "tokio-rustls",
@@ -7930,8 +7890,8 @@ dependencies = [
 
 [[package]]
 name = "wash"
-version = "2.14.0"
-source = "git+https://github.com/gabber235/wasmCloud?rev=51cf6208021078ef38efc15d1d0d21318d754b18#51cf6208021078ef38efc15d1d0d21318d754b18"
+version = "2.15.0"
+source = "git+https://github.com/gabber235/wasmCloud?rev=e55f05daa90be79fb8d5144bd8b727c841c17f7d#e55f05daa90be79fb8d5144bd8b727c841c17f7d"
 dependencies = [
  "anyhow",
  "async-nats",
@@ -7949,8 +7909,7 @@ dependencies = [
  "humansize",
  "jiff",
  "oci-client",
- "reqwest 0.12.28",
- "reqwest 0.13.5",
+ "reqwest",
  "rustix",
  "semver",
  "serde",
@@ -7976,8 +7935,8 @@ dependencies = [
 
 [[package]]
 name = "wash-runtime"
-version = "2.14.0"
-source = "git+https://github.com/gabber235/wasmCloud?rev=51cf6208021078ef38efc15d1d0d21318d754b18#51cf6208021078ef38efc15d1d0d21318d754b18"
+version = "2.15.0"
+source = "git+https://github.com/gabber235/wasmCloud?rev=e55f05daa90be79fb8d5144bd8b727c841c17f7d#e55f05daa90be79fb8d5144bd8b727c841c17f7d"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -7992,6 +7951,7 @@ dependencies = [
  "cap-fs-ext",
  "cap-primitives",
  "cidr",
+ "crossbeam-epoch",
  "deadpool-postgres",
  "docker_credential",
  "etcetera 0.10.0",
@@ -8260,7 +8220,7 @@ dependencies = [
  "futures-util",
  "oci-client",
  "oci-wasm",
- "reqwest 0.13.5",
+ "reqwest",
  "secrecy",
  "serde",
  "serde_json",
@@ -8341,7 +8301,7 @@ dependencies = [
 
 [[package]]
 name = "wasmcloud-host-runtime"
-version = "4.0.0"
+version = "4.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -8353,7 +8313,7 @@ dependencies = [
 
 [[package]]
 name = "wasmcloud-plugin-surrealdb"
-version = "4.0.0"
+version = "4.1.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -8673,15 +8633,12 @@ dependencies = [
  "http-body-util",
  "hyper",
  "pin-project-lite",
- "rustls",
  "tokio",
- "tokio-rustls",
  "tokio-util",
  "tracing",
  "wasmtime",
  "wasmtime-wasi",
  "wasmtime-wasi-io",
- "webpki-roots 1.0.12",
 ]
 
 [[package]]

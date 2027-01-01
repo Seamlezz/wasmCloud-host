@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/plugins/surrealdb/", "crates/runtime/"]
 
 [workspace.package]
-version = "4.0.0"
+version = "4.1.0"
 edition = "2024"
 rust-version = "1.101.0"
 repository = "https://github.com/Seamlezz/wasmCloud-host"
@@ -37,10 +37,10 @@ tracing-subscriber = {
 }
 wash-runtime = {
   git = "https://github.com/gabber235/wasmCloud",
-  rev = "51cf6208021078ef38efc15d1d0d21318d754b18",
+  rev = "e55f05daa90be79fb8d5144bd8b727c841c17f7d",
   default-features = false,
 }
-wash = { git = "https://github.com/gabber235/wasmCloud", rev = "51cf6208021078ef38efc15d1d0d21318d754b18", default-features = false, features = ["wasm_component_model_implements"] }
+wash = { git = "https://github.com/gabber235/wasmCloud", rev = "e55f05daa90be79fb8d5144bd8b727c841c17f7d", default-features = false, features = ["wasm_component_model_implements"] }
 wasmcloud-plugin-surrealdb = { path = "crates/plugins/surrealdb" }
 wasmtime = {
   version = "48.0.12",

@@ -27,7 +27,7 @@ cargo build --release -p wasmcloud-host-runtime
   --host-group=default
 ```
 
-The binary delegates host lifecycle, resource limits, probes, startup retries, and graceful shutdown to wasmCloud 2.14.0. The SurrealDB plugin is registered before host configuration is validated. Full flags: `wasmcloud-host host --help`.
+The binary delegates host lifecycle, resource limits, probes, startup retries, and graceful shutdown to wasmCloud 2.15.0. The SurrealDB plugin is registered before host configuration is validated. Full flags: `wasmcloud-host host --help`.
 
 ## SurrealDB on workloads
 
